@@ -75,4 +75,5 @@ class FoodTruck extends BaseController
 
         return redirect()->to('dashboard')->with('success', 'Profile updated successfully');
     }
+    
 }

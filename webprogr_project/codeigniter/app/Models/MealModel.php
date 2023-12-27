@@ -8,6 +8,6 @@ class MealModel extends Model
 {
     protected $table = 'meals';
     protected $primaryKey = 'meal_id';
-    protected $allowedFields = ['title', 'description', 'ingredients', 'price', 'reviews', 'food_truck_id', 'photos', 'videos'];
+    protected $allowedFields = ['title', 'description', 'ingredients', 'price', 'reviews', 'food_truck_id', 'media'];
 
 }

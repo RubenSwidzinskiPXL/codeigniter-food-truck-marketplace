@@ -56,7 +56,7 @@ class FoodItemManager extends BaseController
         $foodtruckId = $this->foodTruckModel->where('user_id', $userId)->first()['id'];
         $postData = $this->request->getPost();
         $postData['food_truck_id'] = $foodtruckId;
-        $postData['media'] = json_encode(['images/default.jpg']);
+        $postData['title'] = "New Meal";
         $this->mealModel->insert($postData);
 
         return redirect()->to('foodtruck/viewMeals')->with('success', 'Meal created successfully');
@@ -71,43 +71,28 @@ class FoodItemManager extends BaseController
             return redirect()->to('foodtruck/viewMeals')->with('error', 'No data to update.');
         }
 
-        $mealDetails['title'] = $postData['edited_title'];
-        $mealDetails['description'] = $postData['edited_description'];
-        $mealDetails['ingredients'] = $postData['edited_ingredients'];
-        $mealDetails['price'] = $postData['edited_price'];
+        $mealDetails['title'] = $postData['edit-title'];
+        $mealDetails['description'] = $postData['edit-description'];
+        $mealDetails['ingredients'] = $postData['edit-ingredients'];
+        $mealDetails['price'] = $postData['edit-price'];
 
         $files = $this->request->getFiles();
 
-        $media = [
-            'photos' => [],
-            'videos' => [], 
-        ];
-
-        // process photos
-        if ($profilePicture = $files['edit_photo'] ?? null) {
-            if ($profilePicture->isValid() && !$profilePicture->hasMoved()) {
-                $profilePicturePath = storeUploadedFile($profilePicture, 'images');
-                $media[] = $profilePicturePath;
+        
+        $media = [];
+        if (isset($files['media-edit']) && is_array($files['media-edit'])) {
+            foreach ($files['media-edit'] as $mediaFile) {
+                $mediaPath = storeUploadedFile($mediaFile, 'media-edit');
+                $media[] = $mediaPath;
             }
         }
-
-        // process videos
-        if ($video = $files['edit_video'] ?? null) {
-            if ($video->isValid() && !$video->hasMoved()) {
-                $videoPath = storeUploadedFile($video, 'videos');
-                $media['videos'][] = $videoPath;
-            }
-        }
-
-        log_message('debug', 'Media: ' . json_encode($media));
-
+        
         $mealDetails['media'] = json_encode($media);
 
         $this->mealModel->update($mealId, $mealDetails);
 
         return redirect()->to('foodtruck/viewMeals')->with('success', 'Meal updated successfully');
     }
-
 
 
     public function deleteMeal($mealId)
