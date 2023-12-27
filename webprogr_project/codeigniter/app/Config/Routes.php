@@ -1,0 +1,52 @@
+<?php
+
+use CodeIgniter\Router\RouteCollection;
+
+/**
+ * @var RouteCollection $routes
+ */
+$routes->get('/', 'Home::index');
+
+// Routes for user registration
+$routes->get('register', 'Auth::register');
+$routes->post('register/process', 'Auth::registerProcess');
+
+// Routes for food truck owner registration
+$routes->get('foodtruck/register', 'Auth::foodtruckRegister');
+$routes->post('foodtruck/register/process', 'Auth::foodtruckRegisterProcess');
+
+
+// Route for login
+$routes->get('login', 'Auth::login');
+$routes->post('login/process', 'Auth::loginProcess');
+$routes->get('dashboard', 'Dashboard::index');
+$routes->get('logout', 'Auth::logout');
+
+$routes->get('foodtruck/view', 'FoodTruck::index'); 
+$routes->post('foodtruck/updateProfile', 'FoodTruck::updateProfile');
+$routes->get('foodtruck/viewMeals', 'FoodItemManager::viewMeals');
+$routes->get('foodtruck/viewMealsFrom/(:num)', 'FoodItemManager::viewMealsFrom/$1');
+
+// Routes for food item management
+$routes->get('meals/create', 'FoodItemManager::createMeal');
+$routes->get('meals/edit/(:num)', 'FoodItemManager::editMeal/$1');
+$routes->post('meals/edit/(:num)', 'FoodItemManager::editMeal/$1');
+$routes->get('meals/delete/(:num)', 'FoodItemManager::deleteMeal/$1');
+
+
+
+// Routes for food truck list
+$routes->get('foodtrucks', 'FoodTruckList::index');
+$routes->get('foodtrucks/profile/(:num)', 'FoodTruckList::profile/$1');
+
+
+// Routes for order management
+$routes->get('order/addtobasket/(:num)', 'OrderManager::addtobasket/$1');
+
+
+
+
+
+
+
+
