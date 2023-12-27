@@ -3,6 +3,11 @@
 
 function storeUploadedFile($file, $uploadDir)
 {
+    // Check if the file is empty
+    if (empty($file) || !$file->isValid() || $file->hasMoved()) {
+        return null; // or throw an exception, or handle it in another way
+    }
+
     // Could be video or image
     $fileType = $file->getClientMimeType();
     $fileExtension = $file->getClientExtension();
@@ -30,5 +35,5 @@ function storeUploadedFile($file, $uploadDir)
     $file->move($uploadDir, $fileName);
 
     // Return file path
-    return $uploadDir . '/' . $fileName;    
+    return $uploadDir . '/' . $fileName;
 }

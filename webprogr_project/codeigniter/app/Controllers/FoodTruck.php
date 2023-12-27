@@ -49,24 +49,22 @@ class FoodTruck extends BaseController
             log_message('error', 'No food truck record found for user ID: ' . $userId);
         }
 
-        // Update other fields from the form
         $foodTruckDetails['name'] = $postData['name'];
         $foodTruckDetails['description'] = $postData['description'];
         $foodTruckDetails['locations'] = $postData['locations'];
         $foodTruckDetails['contact_info'] = $postData['contact_info'];
 
-        // process profile picture
+        
         if ($profilePicture = $files['profile_picture']) {
             $profilePicturePath = storeUploadedFile($profilePicture, 'profile_pictures');
             $foodTruckDetails['profile_picture'] = $profilePicturePath;
         }
 
-        // process additional pictures
         $additionalPictures = [];
-        for ($i = 1; $i <= 2; $i++) {
-            $additionalPicture = $files['additional_picture_' . $i];
-            if ($additionalPicture) {
-                $additionalPictures[] = storeUploadedFile($additionalPicture, 'additional_pictures');
+        if ($additionalPicturesFiles = $files['additional_pictures']) {
+            foreach ($additionalPicturesFiles as $additionalPictureFile) {
+                $additionalPicturePath = storeUploadedFile($additionalPictureFile, 'additional_pictures');
+                $additionalPictures[] = $additionalPicturePath;
             }
         }
 

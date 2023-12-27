@@ -1,102 +1,108 @@
-<style>
-    .wrapper div {
-        margin-bottom: 5px;
-    }
-</style>
-
-<div class="container">
-    <h2>Update Food Truck Profile</h2>
-    <p>Name: <?php echo $foodTruckDetails['name']; ?></p>
-    
-    <?php if ($foodTruckDetails['profile_picture']) : ?>
-        <p>Profile Picture: <img src="<?php echo base_url($foodTruckDetails['profile_picture']); ?>" width="200"></p>
-        <p>Additional Pictures: 
-            <?php foreach (json_decode($foodTruckDetails['pictures']) as $picture) : ?>
-                <img src="<?php echo base_url($picture); ?>" width="200">
-            <?php endforeach; ?>
-        </p>
-    <?php else : ?>
-        <p>Profile Picture: <img src="<?php echo base_url('images/default.jpg'); ?>" width="200"></p>
-        <p>Additional Pictures: 
-            <img src="<?php echo base_url('images/default.jpg'); ?>" width="200"> 
-            <img src="<?php echo base_url('images/default.jpg'); ?>" width="200">
-        </p>
-    <?php endif; ?>
-
-    <p>Description: <?php echo $foodTruckDetails['description']; ?></p>
-    <p>Locations: <?php echo $foodTruckDetails['locations']; ?></p>
-    <p>Contact Information: <?php echo $foodTruckDetails['contact_info']; ?></p>
-
-    <hr>
-    <?php
-    function user_has_edit_privilege($foodTruckDetails)
-    {
-        $role = session()->get('role');
-        if ($role == 'regular') {
-            return false;
-        }
-        else {
-            $userId = session()->get('user_id');
-            if ($foodTruckDetails['user_id'] == $userId) {
-                return true;
-            }
-            else return false;
-        }
-    }
-    ?>
-    <?php if (user_has_edit_privilege($foodTruckDetails)) : ?>
-        <button type="button" class="btn btn-primary" onclick="$('#edit-profile-form').show();">Edit Profile</button>
-    <?php endif; ?>
-
-
-    <form id="edit-profile-form" action="<?php echo base_url('foodtruck/updateProfile'); ?>" method="post" enctype="multipart/form-data" style="display: none;">
-        <div class="wrapper">
-            <div class="one">
-                <label for="name">Food Truck Name:</label>
-                <input type="text" name="name" value="<?php echo $foodTruckDetails['name']; ?>" required>
+<section class="h-100 gradient-custom-2">
+    <div class="container py-5 h-100">
+        <div class="row d-flex justify-content-center align-items-center h-100">
+            <div class="col col-lg-12 col-xl-10">
+                <div class="card" style="max-width: 100%; margin: auto;">
+                    <div class="rounded-top text-white d-flex flex-row" style="background-color: #AF3647; height:200px;">
+                        <div class="ms-4 mt-5 d-flex flex-column" style="width: 150px;">
+                            <?php if ($foodTruckDetails['profile_picture']) : ?>
+                                <img src="<?php echo base_url($foodTruckDetails['profile_picture']); ?>" alt="Profile Picture"
+                                    class="img-fluid img-thumbnail mt-4 mb-2" style="width: 150px; z-index: 1">
+                            <?php else : ?>
+                                <img src="<?php echo base_url('images/default.jpg'); ?>" alt="Default Picture"
+                                    class="img-fluid img-thumbnail mt-4 mb-2" style="width: 150px; z-index: 1">
+                            <?php endif; ?>
+                            <?php
+                            function user_has_edit_privilege($foodTruckDetails)
+                            {
+                                $role = session()->get('role');
+                                if ($role == 'regular') {
+                                    return false;
+                                } else {
+                                    $userId = session()->get('user_id');
+                                    if ($foodTruckDetails['user_id'] == $userId) {
+                                        return true;
+                                    } else return false;
+                                }
+                            }
+                            ?>
+                        </div>
+                        <div class="ms-3" style="margin-top: 130px;">
+                            <h5><?php echo $foodTruckDetails['name']; ?></h5>
+                            <p><strong>Locations:</strong> <?php echo $foodTruckDetails['locations']; ?></p>
+                            <p><strong>Contact:</strong> <?php echo $foodTruckDetails['contact_info']; ?></p>
+                        </div>
+                    </div>
+                    <div class="card-body p-4 text-black">
+                        <div class="mb-5">
+                            <p class="lead fw-normal mb-1">About</p>
+                            <div class="p-4" style="background-color: #f8f9fa;">
+                                <p class="font-italic mb-1"><?php echo $foodTruckDetails['description']; ?></p>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <a href="<?php echo base_url('foodtruck/viewMealsFrom/' . $foodTruckDetails['id']); ?>"
+                                class="btn btn-outline-dark" data-mdb-ripple-color="dark">
+                                View Foodtruck Meal Preparations
+                            </a>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <p class="lead fw-normal mb-0">Recent photos</p>
+                        </div>
+                        <div class="row g-2">
+                            <?php
+                            $pictures = json_decode($foodTruckDetails['pictures']);
+                            if (is_array($pictures) || is_object($pictures)) {
+                                foreach ($pictures as $picture) :
+                            ?>
+                                    <div class="col mb-2">
+                                        <img src="<?php echo base_url($picture); ?>" alt="Food Truck Image" class="w-100 rounded-3">
+                                    </div>
+                                <?php endforeach;
+                            } else {
+                                echo '<p>No pictures available</p>';
+                            }
+                            ?>
+                        </div>
+                        
+                            <?php if (user_has_edit_privilege($foodTruckDetails)) : ?>
+                            <form action="<?php echo base_url('foodtruck/updateProfile'); ?>" method="post"
+                                enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Food Truck Name:</label>
+                                    <input type="text" class="form-control" id="name" name="name"
+                                        value="<?php echo $foodTruckDetails['name']; ?>" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="locations" class="form-label">Locations:</label>
+                                    <input type="text" class="form-control" id="locations" name="locations"
+                                        value="<?php echo $foodTruckDetails['locations']; ?>" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contact_info" class="form-label">Contact Information:</label>
+                                    <input type="text" class="form-control" id="contact_info" name="contact_info"
+                                        value="<?php echo $foodTruckDetails['contact_info']; ?>" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="description" class="form-label">Description:</label>
+                                    <input type="text" class="form-control" id="description" name="description"
+                                        value="<?php echo $foodTruckDetails['description']; ?>" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="profile_picture" class="form-label">Profile Picture:</label>
+                                    <input type="file" class="form-control" id="profile_picture" name="profile_picture">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="additional_pictures[]" class="form-label">Additional Pictures (up to 8):</label>
+                                    <input type="file" class="form-control" id="additional_pictures" name="additional_pictures[]" multiple accept="image/*">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Update Profile</button>
+                            </form>
+                        <?php endif; ?>
+                    </div>
+                </div>
             </div>
-
-            <div class="two">
-                <label for="description">Description:</label>
-                <input type="text" name="description" value="<?php echo $foodTruckDetails['description']; ?>" required>
-            </div>
-            
-            <div class="three">
-                <label for="locations">Locations:</label>
-                <input type="text" name="locations" value="<?php echo $foodTruckDetails['locations']; ?>" required>
-            </div>
-
-            <div class="four">
-                <label for="contact_info">Contact Information:</label>
-                <input type="text" name="contact_info" value="<?php echo $foodTruckDetails['contact_info']; ?>" required>
-            </div>
-
-            <div class="five">
-                <label for="profile_picture">Profile Picture:</label>
-                <input type="file" name="profile_picture">
-            </div>
-
-            <div class="six">
-                <label for="additional_picture_1">Additional Picture 1:</label>
-                <input type="file" name="additional_picture_1">
-            </div>
-
-            <div class="seven">
-                <label for="additional_picture_2">Additional Picture 2:</label>
-                <input type="file" name="additional_picture_2">
-            </div>
-
-            <button type="submit">Update Profile</button>
         </div>
-    </form>
-    <?php if (user_has_edit_privilege($foodTruckDetails)) : ?>
-        <a href="<?php echo base_url('dashboard'); ?>" class="btn btn-primary">Back to Dashboard</a>
-    <?php endif; ?>
-    <?php if (session()->get('role') == 'regular') : ?>
-        <a href="<?php echo base_url('foodtrucks'); ?>" class="btn btn-primary">Back to Food Trucks List</a>
-    <?php endif; ?>
+    </div>
+</section>
 
-    <a href="<?php echo base_url('foodtruck/viewMealsFrom/' . $foodTruckDetails['id']); ?>" class="btn btn-primary">View Meals From This Truck</a>
-
-    
-</div>

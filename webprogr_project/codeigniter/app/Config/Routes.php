@@ -12,8 +12,8 @@ $routes->get('register', 'Auth::register');
 $routes->post('register/process', 'Auth::registerProcess');
 
 // Routes for food truck owner registration
-$routes->get('foodtruck/register', 'Auth::foodtruckRegister');
-$routes->post('foodtruck/register/process', 'Auth::foodtruckRegisterProcess');
+$routes->get('foodtruckregister', 'Auth::foodtruckRegister');
+$routes->post('foodtruckregister/process', 'Auth::foodtruckRegisterProcess');
 
 
 // Route for login
