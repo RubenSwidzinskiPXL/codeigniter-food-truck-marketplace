@@ -179,7 +179,7 @@
                                 </div>
                             <?php else : ?>
                                 <div class="mb-2">
-                                    <a href="<?= base_url('order/addtobasket/' . $meal['meal_id']); ?>" class="btn btn-primary btn-lg">Order Meal</a>
+                                    <a href="<?= base_url('order/addtobasket/' . $meal['meal_id']); ?>" class="btn btn-primary btn-lg">Add to basket</a>
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -191,8 +191,19 @@
     <?php else : ?>
         <p>No meals found.</p>
     <?php endif; ?>
-        
-    <?php if (canEditMeals($meal)) : ?>
+    <?php 
+        function canCreateMeals() {
+            $userId = session()->get('user_id');
+            $foodTruckModel = new \App\Models\FoodTruckModel();
+            $foodTruck = $foodTruckModel->where('user_id', $userId)->first();
+    
+            if (empty($foodTruck)) {
+                return false;
+            }
+            return true;
+        }
+    ?>
+    <?php if (canCreateMeals()) : ?>
         <a href="<?= base_url('meals/create'); ?>" class="btn btn-primary">Create A Meal</a>
     <?php endif; ?>
 

@@ -42,6 +42,13 @@ $routes->get('foodtrucks/profile/(:num)', 'FoodTruckList::profile/$1');
 
 // Routes for order management
 $routes->get('order/addtobasket/(:num)', 'OrderManager::addtobasket/$1');
+$routes->get('order/removeFromBasket/(:num)', 'OrderManager::removeFromBasket/$1');
+$routes->get('order/checkout', 'OrderManager::checkout');
+$routes->get('order/overview', 'OrderManager::orderOverview');
+$routes->post('order/placeOrder', 'OrderManager::placeOrder');
+
+$routes->get('order/viewOrders', 'OrderManager::viewOrders');
+$routes->post('order/updateStatus/(:num)', 'OrderManager::updateStatus/$1');
 
 
 

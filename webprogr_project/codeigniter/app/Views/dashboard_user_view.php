@@ -5,5 +5,10 @@
 <?php endif; ?>
 
 
-<h1>Welcome to the User Dashboard</h1>
-<p>WIP my orders & my reviews & messages</p>
+<main>
+    <h1>Welcome to the User Dashboard</h1>
+    
+    <a href="<?php echo base_url('order/overview'); ?>" class="btn btn-primary">Orders overview</a>
+
+
+</main>
