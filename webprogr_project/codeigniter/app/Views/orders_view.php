@@ -1,4 +1,18 @@
 <div class="container mt-4">
+    <script>
+         function showReviewModal() {
+            $('#reviewModal').modal('show');
+        }
+        function confirmReadyStatus() {
+            var selectedStatus = document.getElementsByName('new_status')[0].value;
+
+            if (selectedStatus === 'Ready') {
+                return confirm("Are you sure you want to set this order to 'Ready'? This action is final and cannot be reverted.");
+            }
+
+            return true;
+        }
+    </script>
     <h2>Orders:</h2>
     <hr>
     <?php function isFoodTruckOwner(){
@@ -52,9 +66,10 @@
                             }
                             ?>
                         </td>
-                        <?php if (isFoodTruckOwner()) : ?>
+                        <?php if (isFoodTruckOwner() && $order['status'] !== 'Ready') : ?>
                             <td>
-                                <form action="<?= base_url('order/updateStatus/' . $order['id']); ?>" method="post">
+                                <form action="<?= base_url('order/updateStatus/' . $order['id']); ?>" method="post"
+                                    onsubmit="return confirmReadyStatus();">
                                     <select name="new_status" class="form-select">
                                         <option value="Pending" <?= ($order['status'] == 'Pending') ? 'selected' : ''; ?>>Pending</option>                                    
                                         <option value="Preparing" <?= ($order['status'] == 'Preparing') ? 'selected' : ''; ?>>Preparing</option>
@@ -64,6 +79,11 @@
                                 </form>
                             </td>
                         <?php endif; ?>
+                        <td>
+                            <?php if ($order['status'] == 'Ready' && !empty($mealItems) && session()->get('role') == 'regular') : ?>
+                                <a href="<?= base_url('review/' . $order["id"]); ?>" class="btn btn-primary">Leave a review</a>
+                            <?php endif; ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

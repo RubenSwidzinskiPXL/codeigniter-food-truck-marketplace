@@ -9,7 +9,7 @@
                                 <img src="<?php echo base_url($foodTruckDetails['profile_picture']); ?>" alt="Profile Picture"
                                     class="img-fluid img-thumbnail mt-4 mb-2" style="width: 150px; z-index: 1">
                             <?php else : ?>
-                                <img src="<?php echo base_url('images/default.jpg'); ?>" alt="Default Picture"
+                                <img src="<?php echo base_url('/default.jpg'); ?>" alt="Default Picture"
                                     class="img-fluid img-thumbnail mt-4 mb-2" style="width: 150px; z-index: 1">
                             <?php endif; ?>
                             <?php
@@ -29,8 +29,7 @@
                         </div>
                         <div class="ms-3" style="margin-top: 130px;">
                             <h5><?php echo $foodTruckDetails['name']; ?></h5>
-                            <p><strong>Locations:</strong> <?php echo $foodTruckDetails['locations']; ?></p>
-                            <p><strong>Contact:</strong> <?php echo $foodTruckDetails['contact_info']; ?></p>
+                            <p><strong>Current location:</strong> <?php echo $foodTruckDetails['locations']; ?></p>
                         </div>
                     </div>
                     <div class="card-body p-4 text-black">
@@ -39,8 +38,15 @@
                             <div class="p-4" style="background-color: #f8f9fa;">
                                 <p class="font-italic mb-1"><?php echo $foodTruckDetails['description']; ?></p>
                             </div>
+                            <p class="lead fw-normal mb-1">Future Locations</p>
+                            <div class="p-4" style="background-color: #f8f9fa;">
+                                <p class="font-italic mb-1"><?php echo $foodTruckDetails['flocations']; ?></p>
+                            </div>
+                            <p class="lead fw-normal mb-1">Contact Information</p>
+                            <div class="p-4" style="background-color: #f8f9fa;">
+                                <p class="font-italic mb-1"><?php echo $foodTruckDetails['contact_info']; ?></p>
                         </div>
-                        <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="d-flex justify-content-between align-items-center mt-4 mb-4">
                             <a href="<?php echo base_url('foodtruck/viewMealsFrom/' . $foodTruckDetails['id']); ?>"
                                 class="btn btn-outline-dark" data-mdb-ripple-color="dark">
                                 View Foodtruck Meal Preparations
@@ -50,15 +56,17 @@
                             <p class="lead fw-normal mb-0">Recent photos</p>
                         </div>
                         <div class="row g-2">
-                            <?php
+                        <?php
                             $pictures = json_decode($foodTruckDetails['pictures']);
                             if (is_array($pictures) || is_object($pictures)) {
                                 foreach ($pictures as $picture) :
+                                    if ($picture !== null) :
                             ?>
-                                    <div class="col mb-2">
-                                        <img src="<?php echo base_url($picture); ?>" alt="Food Truck Image" class="w-100 rounded-3">
-                                    </div>
-                                <?php endforeach;
+                                        <div class="col mb-2">
+                                            <img src="<?php echo base_url($picture); ?>" alt="Food Truck Image" class="w-100 rounded-3">
+                                        </div>
+                                    <?php endif;
+                                endforeach;
                             } else {
                                 echo '<p>No pictures available</p>';
                             }
@@ -74,9 +82,14 @@
                                         value="<?php echo $foodTruckDetails['name']; ?>" required>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="locations" class="form-label">Locations:</label>
+                                    <label for="locations" class="form-label">Current location:</label>
                                     <input type="text" class="form-control" id="locations" name="locations"
                                         value="<?php echo $foodTruckDetails['locations']; ?>" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="flocations" class="form-label">Future locations:</label>
+                                    <input type="text" class="form-control" id="flocations" name="flocations"
+                                        value="<?php echo $foodTruckDetails['flocations']; ?>" required>
                                 </div>
                                 <div class="mb-3">
                                     <label for="contact_info" class="form-label">Contact Information:</label>
@@ -92,7 +105,7 @@
                                     <label for="profile_picture" class="form-label">Profile Picture:</label>
                                     <input type="file" class="form-control" id="profile_picture" name="profile_picture">
                                 </div>
-                                <div class="mb-3">
+                                <div class="    mb-3">
                                     <label for="additional_pictures[]" class="form-label">Additional Pictures (up to 8):</label>
                                     <input type="file" class="form-control" id="additional_pictures" name="additional_pictures[]" multiple accept="image/*">
                                 </div>

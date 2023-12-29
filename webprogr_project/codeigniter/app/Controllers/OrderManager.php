@@ -75,7 +75,6 @@ class OrderManager extends BaseController
 
         $foodtruckId = $mealModel->find($mealId)['food_truck_id'];
 
-
         return redirect()->to(base_url('foodtruck/viewMealsFrom/' . $foodtruckId))->with('success', 'Item removed from basket.');
     }
 
@@ -157,7 +156,22 @@ class OrderManager extends BaseController
         $order['status'] = $this->request->getPost('new_status');
 
         $orderModel->save($order);
+        
+        $notificationModel = new \App\Models\NotificationsModel();
+        $notificationData = [
+            'user_id' => $order['user_id'],
+            'order_id' => $orderId,
+            'foodtruck_id' => $order['foodtruck_id'],
+            'new_status' => $order['status'],
+            'description' => 'Order status updated to ' . $order['status'] . '.',
+        ];
+
+        $notificationModel->insert($notificationData);
 
         return redirect()->to(base_url('order/viewOrders'))->with('success', 'Order status updated successfully.');
+    }
+
+    public function leaveReview($orderId) {
+        
     }
 }

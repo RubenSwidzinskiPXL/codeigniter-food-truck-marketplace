@@ -13,6 +13,7 @@ class FoodTruckModel extends Model
     'name',
     'description',
     'locations',
+    'flocations', // future locations
     'contact_info',
     'profile_picture',
     'pictures'];

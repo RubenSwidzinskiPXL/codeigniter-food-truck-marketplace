@@ -32,6 +32,7 @@ $routes->get('meals/create', 'FoodItemManager::createMeal');
 $routes->get('meals/edit/(:num)', 'FoodItemManager::editMeal/$1');
 $routes->post('meals/edit/(:num)', 'FoodItemManager::editMeal/$1');
 $routes->get('meals/delete/(:num)', 'FoodItemManager::deleteMeal/$1');
+$routes->get('meal/(:num)', 'FoodItemManager::viewMeal/$1');
 
 
 
@@ -49,6 +50,16 @@ $routes->post('order/placeOrder', 'OrderManager::placeOrder');
 
 $routes->get('order/viewOrders', 'OrderManager::viewOrders');
 $routes->post('order/updateStatus/(:num)', 'OrderManager::updateStatus/$1');
+// Order leave review
+$routes->post('review/add/(:num)', 'Review::placeReview/$1');
+$routes->get('review/(:num)', 'Review::reviewPrompt/$1');
+
+//Notification routes
+$routes->get('notifications/delete/(:num)', 'Notifications::delete/$1');
+
+
+// Routes for statistics
+$routes->get('statistics', 'Statistics::index');
 
 
 

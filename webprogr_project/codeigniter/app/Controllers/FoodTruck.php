@@ -53,22 +53,23 @@ class FoodTruck extends BaseController
         $foodTruckDetails['description'] = $postData['description'];
         $foodTruckDetails['locations'] = $postData['locations'];
         $foodTruckDetails['contact_info'] = $postData['contact_info'];
+        $foodTruckDetails['flocations'] = $postData['flocations'];
 
-        
-        if ($profilePicture = $files['profile_picture']) {
-            $profilePicturePath = storeUploadedFile($profilePicture, 'profile_pictures');
-            $foodTruckDetails['profile_picture'] = $profilePicturePath;
-        }
-
-        $additionalPictures = [];
-        if ($additionalPicturesFiles = $files['additional_pictures']) {
-            foreach ($additionalPicturesFiles as $additionalPictureFile) {
-                $additionalPicturePath = storeUploadedFile($additionalPictureFile, 'additional_pictures');
-                $additionalPictures[] = $additionalPicturePath;
+        if (!empty($files)) {
+            if ($profilePicture = $files['profile_picture']) {
+                $profilePicturePath = storeUploadedFile($profilePicture, 'profile_pictures');
+                $foodTruckDetails['profile_picture'] = $profilePicturePath;
             }
-        }
 
-        $foodTruckDetails['pictures'] = json_encode($additionalPictures);
+            $additionalPictures = [];
+            if ($additionalPicturesFiles = $files['additional_pictures']) {
+                foreach ($additionalPicturesFiles as $additionalPictureFile) {
+                    $additionalPicturePath = storeUploadedFile($additionalPictureFile, 'additional_pictures');
+                    $additionalPictures[] = $additionalPicturePath;
+                }
+            }
+            $foodTruckDetails['pictures'] = json_encode($additionalPictures);
+        }
 
         // Update the food truck record
         $this->foodTruckModel->update($foodTruckDetails['id'], $foodTruckDetails);

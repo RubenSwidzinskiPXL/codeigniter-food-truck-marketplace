@@ -30,6 +30,11 @@
 </style>
 
 <div class="container py-5">
+    <?php if (session()->getFlashdata('success')) : ?>
+        <div class="alert alert-success">
+            <?= session()->getFlashdata('success') ?>
+        </div>
+    <?php endif; ?>
     <h2 class="mb-4">My Food Truck Meals</h2>
     <?php
     function canEditMeals($meal)
@@ -93,7 +98,7 @@
                     </div>
 
                     <div class="col-md-3 meal-info">
-                        <h4><?= $meal['title']; ?></h4>
+                        <h4><a href="<?= base_url('meal/' . $meal['meal_id']); ?>"><?= $meal['title']; ?></a></h4>
                         <div class="mt-1 mb-0 text-muted small">
                             <p class="text-truncate mb-4 mb-md-0">
                                 <?= $meal['description']; ?>

@@ -101,4 +101,18 @@ class FoodItemManager extends BaseController
         return redirect()->to('foodtruck/viewMeals')->with('success', 'Meal deleted successfully');
     }
 
+
+    public function viewMeal($mealId) {
+        $meal = $this->mealModel->find($mealId);
+
+        $data['meal'] = $meal;
+
+        $header = view('header');
+        $content = view('meal_view', $data);
+        $footer = view('footer');
+
+        return $header . $content . $footer;
+
+    }
+
 }
