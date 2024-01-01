@@ -62,6 +62,12 @@ $routes->get('notifications/delete/(:num)', 'Notifications::delete/$1');
 $routes->get('statistics', 'Statistics::index');
 
 
+// routes for chat
+$routes->get('chatoverview', 'ChatController::overview');
+$routes->get('chat/view', 'ChatController::viewChat');
+$routes->post('chat/send', 'ChatController::sendMessage');
+
+
 
 
 

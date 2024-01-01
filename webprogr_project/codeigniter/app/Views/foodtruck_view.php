@@ -52,6 +52,14 @@
                                 View Foodtruck Meal Preparations
                             </a>
                         </div>
+                        <?php if ( $role = session()->get('role') == 'regular') : ?>
+                            <div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+                                <?php $storeUserId = $foodTruckDetails['user_id']; ?>
+                                <a href="#" class="btn btn-outline-dark" onclick="openChatWithStore(<?php echo $storeUserId; ?>)">
+                                    Open Chat with Store
+                                </a>
+                            </div>
+                        <?php endif; ?>
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <p class="lead fw-normal mb-0">Recent photos</p>
                         </div>
@@ -118,4 +126,12 @@
         </div>
     </div>
 </section>
+
+<script>
+    function openChatWithStore(storeUserId) {
+        var senderId = <?php echo json_encode(session()->get('user_id')); ?>;
+        window.location.href = '<?php echo base_url("chat/view"); ?>' + '?sender=' + senderId + '&receiver=' + storeUserId;
+    }
+</script>
+
 

@@ -41,6 +41,17 @@
         <div class="col">
             <div class="card">
                 <div class="card-body">
+                    <h5 class="card-title">Chat Overview</h5>
+                    <p class="card-text">View and manage customer messages.</p>
+                    <?php $userId = session()->get('user_id'); ?>
+                    <a href="/chatoverview" class="btn btn-primary">Open Chat Overview</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
                     <h5 class="card-title">View My Food Truck Statistics</h5>
                     <p class="card-text">Analyze statistics related to your food truck.</p>
                     <a href="<?= base_url('statistics'); ?>" class="btn btn-primary">Go to My Food Truck Statistics</a>
