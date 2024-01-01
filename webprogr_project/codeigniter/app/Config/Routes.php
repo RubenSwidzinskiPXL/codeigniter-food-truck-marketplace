@@ -39,7 +39,7 @@ $routes->get('meal/(:num)', 'FoodItemManager::viewMeal/$1');
 // Routes for food truck list
 $routes->get('foodtrucks', 'FoodTruckList::index');
 $routes->get('foodtrucks/profile/(:num)', 'FoodTruckList::profile/$1');
-
+$routes->get('foodtrucks/filter', 'FoodTruckList::filter');
 
 // Routes for order management
 $routes->get('order/addtobasket/(:num)', 'OrderManager::addtobasket/$1');

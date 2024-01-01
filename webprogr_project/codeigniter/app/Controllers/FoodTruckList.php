@@ -22,12 +22,24 @@ class FoodTruckList extends BaseController
 
     public function profile($foodTruckId)
     {
-        // You can implement logic to fetch and display a specific food truck profile
         $foodTruckModel = new FoodTruckModel();
         $data['foodTruckDetails'] = $foodTruckModel->find($foodTruckId);
 
         $header = view('header');
         $content = view('foodtruck_view', $data);
+        $footer = view('footer');
+
+        return $header . $content . $footer;      
+    }
+
+    public function filter()
+    {
+        $foodTruckModel = new FoodTruckModel();
+        $search = $this->request->getVar('search');
+        $data['foodTrucks'] = $foodTruckModel->like('name', $search)->findAll();
+
+        $header = view('header');
+        $content = view('foodtrucklist_view', $data);
         $footer = view('footer');
 
         return $header . $content . $footer;      

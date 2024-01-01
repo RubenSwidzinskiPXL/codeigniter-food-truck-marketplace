@@ -109,9 +109,6 @@
                                 <?= $meal['ingredients']; ?>
                             </p>
                         </div>
-                        <p class="text-truncate mb-4 mb-md-0">
-                            Reviews TODO
-                        </p>
                     </div>
 
                     <div class="col-md-3 meal-buttons">
