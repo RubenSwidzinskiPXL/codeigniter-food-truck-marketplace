@@ -16,6 +16,7 @@ class Auth extends BaseController {
         return $header . $content . $footer;
     }
 
+    // Register process for normal user
     public function registerProcess() {
         $username = $this->request->getPost('username');
         $email = $this->request->getPost('email');
@@ -74,6 +75,7 @@ class Auth extends BaseController {
         return $header . $content . $footer;
     }
 
+    // Register process for food truck owner
     public function foodtruckRegisterProcess() {
         $username = $this->request->getPost('username');
         $email = $this->request->getPost('email');
@@ -107,7 +109,6 @@ class Auth extends BaseController {
         } else {
             $model = new \App\Models\UserModel();
     
-            // Save user
             $success = $model->save([
                 'username' => $username,
                 'email' => $email,
@@ -116,10 +117,8 @@ class Auth extends BaseController {
             ]);
     
             if ($success) {
-                // Get the last inserted ID
                 $userId = $model->insertID();
     
-                // Create foodtruck entry
                 $foodtruckModel = new \App\Models\FoodTruckModel();
                 $foodtruckModel->save([
                     'user_id' => $userId,
@@ -131,8 +130,6 @@ class Auth extends BaseController {
     
                 return redirect()->to(base_url('login'));
             } else {
-                // Handle the case where user insertion fails
-                // Redirect or show an error message
                 return redirect()->to(base_url('foodtruck_register'))->with('error', 'Failed to register user');
             }
         }
@@ -151,14 +148,14 @@ class Auth extends BaseController {
     public function loginProcess() {
         $username = $this->request->getPost('username');
         $password = $this->request->getPost('password');
-    
+        
         $model = new \App\Models\UserModel();
         $user = $model->where('username', $username)->first();
-    
+        
         if ($user) {
             if (password_verify($password, $user['password'])) {
                 $session = session();
-    
+        
                 $session_data = [
                     'username' => $user['username'],
                     'user_id' => $user['user_id'],
@@ -166,33 +163,25 @@ class Auth extends BaseController {
                     'role' => $user['role'],
                     'logged_in' => TRUE
                 ];
-    
+        
                 $session->set($session_data);
-
-                var_dump($_SESSION); // debug
-    
-                // Flash success message
                 $session->setFlashdata('success', 'Login successful.');
-    
+        
                 return redirect()->to(route_to('Dashboard'));
             } else {
                 $data['error'] = 'Invalid password';
-                $header = view('header');
-                $content = view('Auth/login_view', $data);
-                $footer = view('footer');
-    
-                return $header . $content . $footer;
             }
         } else {
             $data['error'] = 'Invalid username';
-    
-            $header = view('header');
-            $content = view('Auth/login_view', $data);
-            $footer = view('footer');
-    
-            return $header . $content . $footer;
         }
+        
+        $header = view('header');
+        $content = view('Auth/login_view', $data);
+        $footer = view('footer');
+        
+        return $header . $content . $footer;
     }
+    
 
     public function logout() {
         $session = session();

@@ -10,10 +10,6 @@ class MessageModel extends Model
     protected $allowedFields = ['sender_id', 'receiver_id', 'message', 'timestamp'];
     protected $dateFormat = 'datetime';
     protected $returnType = 'array';
-    
-    // Define custom methods for the message model here
-
-
 
 
 }

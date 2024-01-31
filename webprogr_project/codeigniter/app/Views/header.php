@@ -6,12 +6,16 @@
     <title>FoodTruckWorld</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        .navbar {
-            height: 80px;
-        } 
+         .navbar {
+        display: flex;
+        align-items: center; 
+        justify-content: space-between; 
+        height: auto;
+        padding: 15px; 
+        }
 
         .navbar-brand img {
-            max-height: 90px;
+            max-height: 70px;
             width: auto;
         }
         
@@ -20,12 +24,7 @@
             font-weight: bold;
         }
 
-        .cart-icon {
-            font-size: 2rem;
-            color: white;
-            margin-right: 10px;
-        }
-
+        .cart-icon,
         .bell-icon {
             font-size: 2rem;
             color: white;

@@ -52,7 +52,9 @@ $routes->get('order/viewOrders', 'OrderManager::viewOrders');
 $routes->post('order/updateStatus/(:num)', 'OrderManager::updateStatus/$1');
 // Order leave review
 $routes->post('review/add/(:num)', 'Review::placeReview/$1');
-$routes->get('review/(:num)', 'Review::reviewPrompt/$1');
+$routes->get('placeReview/(:num)', 'Review::reviewPrompt/$1');
+$routes->get('edit-review/(:num)', 'Review::editReview/$1');
+$routes->post('update-review/(:num)', 'Review::updateReview/$1');
 
 //Notification routes
 $routes->get('notifications/delete/(:num)', 'Notifications::delete/$1');
@@ -65,9 +67,12 @@ $routes->get('statistics', 'Statistics::index');
 // routes for chat
 $routes->get('chatoverview', 'ChatController::overview');
 $routes->get('chat/view', 'ChatController::viewChat');
+$routes->get('chatfoodtruck/view', 'ChatController::viewChatFoodtruck');
 $routes->post('chat/send', 'ChatController::sendMessage');
+$routes->post('chatfoodtruck/send', 'ChatController::sendMessageFT');
 
-
+// routes for accessibility
+$routes->get('accessibility', 'Accessibility::index');
 
 
 

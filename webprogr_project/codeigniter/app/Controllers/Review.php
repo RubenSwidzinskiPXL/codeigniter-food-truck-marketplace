@@ -23,6 +23,42 @@ class Review extends BaseController
         return $header . $content . $footer;
     }
 
+    public function editReview($reviewId)
+    {
+        $reviewModel = new \App\Models\ReviewModel();
+        $review = $reviewModel->find($reviewId);
+
+        $data = [
+            'review' => $review,
+        ];
+
+        $header = view('header');
+        $content = view('edit_review_view', $data);
+        $footer = view('footer');
+
+        return $header . $content . $footer;
+    }
+
+    public function updateReview($reviewId)
+    {
+        $reviewModel = new \App\Models\ReviewModel();
+        $review = $reviewModel->find($reviewId);
+
+        $reviewModel->save([
+            'id' => $review['id'],
+            'rating' => $this->request->getPost('rating'),
+            'review' => $this->request->getPost('review'),
+        ]);
+
+        $confirmMessage = 'Review submitted successfully!';
+        session()->setFlashdata('confirm_message', $confirmMessage);
+
+        $mealId = $review['meal_id'];
+
+
+        return redirect()->to('/meal/' . $mealId);
+    }
+
     public function placeReview($mealId)
     {
         $reviewModel = new \App\Models\ReviewModel();

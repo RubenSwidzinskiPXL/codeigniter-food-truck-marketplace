@@ -24,6 +24,7 @@
         return false;
     } ?>
     <?php if (!empty($orders)) : ?>
+        <div class="table-responsive" style="overflow-x: auto;">
         <table class="table">
             <thead>
                 <tr>
@@ -81,7 +82,7 @@
                         <?php endif; ?>
                         <td>
                             <?php if ($order['status'] == 'Ready' && !empty($mealItems) && session()->get('role') == 'regular') : ?>
-                                <a href="<?= base_url('review/' . $order["id"]); ?>" class="btn btn-primary">Leave a review</a>
+                                <a href="<?= base_url('placeReview/' . $order["id"]); ?>" class="btn btn-primary">Leave a review</a>
                             <?php endif; ?>
                         </td>
                     </tr>

@@ -17,7 +17,7 @@ class Dashboard extends BaseController
         $viewName = ($role == 'food_truck_owner') ? 'dashboard_foodtruck_view' : 'dashboard_user_view';
 
         $session = session();
-        $data['success'] = $session->getFlashdata('success'); // Get the success flash message
+        $data['success'] = $session->getFlashdata('success');
 
         $header = view('header');
         $content = view($viewName, $data);

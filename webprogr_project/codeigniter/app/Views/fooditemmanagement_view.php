@@ -159,9 +159,10 @@
                                                             <textarea name="edit-ingredients" id="edit-ingredients"><?= $meal['ingredients']; ?></textarea>
                                                         </div>
                                                         <div class="col-md-6">
-                                                            <label for="edit-price">Price:</label>
-                                                            <input type="number" name="edit-price" id="edit-price" value="<?= $meal['price']; ?>">
-                                                        </div>
+                                                        <label for="edit-price">Price:</label>
+                                                        <input type="number" step="0.01" name="edit-price" id="edit-price" value="<?= $meal['price']; ?>">
+                                                    </div>
+
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-md-12">

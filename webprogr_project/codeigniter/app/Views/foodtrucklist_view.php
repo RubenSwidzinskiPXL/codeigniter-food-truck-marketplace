@@ -2,18 +2,59 @@
     <h2 class="mb-3">Available Food Trucks</h2>
 
     <div class="col-md-6 mb-2">
-        <form action="<?= base_url("foodtrucks/filter"); ?>" method="GET">
+        <form id="filterForm" >
             <div class="input-group">
                 <span class="input-group-text">
                     <svg width="16" height="16" fill="currentColor" class="bi bi-filter icon-space" viewBox="0 0 16 16">
                         <path d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5"></path>
                     </svg>
                 </span>
-                <input type="text" class="form-control" name="search" placeholder="Search by name" aria-label="Search by name">
-                <button type="submit" class="btn btn-primary">Filter</button>
+                <input type="text" class="form-control" name="search" placeholder="Search by name, location or meal" aria-label="Search by name, location or meal">
+                <button type="button" id="filterButton" class="btn btn-primary">Filter</button>
             </div>
         </form>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('filterButton').addEventListener('click', function () {
+                var formData = new FormData(document.getElementById('filterForm'));
+                var xhr = new XMLHttpRequest();
+
+                xhr.open('GET', 'foodtrucks/filter?' + new URLSearchParams(formData).toString(), true);
+
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState == 4 && xhr.status == 200) {
+                        document.querySelector('.list-group').innerHTML = xhr.responseText;
+                    } else if (xhr.readyState == 4 && xhr.status != 200) {
+                        console.log('Error:', xhr.status);
+                    }
+                };
+
+                xhr.send();
+            });
+            var filterForm = document.getElementById('filterForm');
+
+            filterForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                var formData = new FormData(this);
+                var xhr = new XMLHttpRequest();
+
+                xhr.open('GET', 'foodtrucks/filter?' + new URLSearchParams(formData).toString(), true);
+
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState == 4 && xhr.status == 200) {
+                        document.querySelector('.list-group').innerHTML = xhr.responseText;
+                    } else if (xhr.readyState == 4 && xhr.status != 200) {
+                        console.log('Error:', xhr.status);
+                    }
+                };
+
+                xhr.send();
+            });
+        });
+    </script>
 
     <?php if (!empty($foodTrucks)) : ?>
         <div class="list-group">

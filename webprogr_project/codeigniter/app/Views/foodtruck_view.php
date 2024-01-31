@@ -1,9 +1,9 @@
 <section class="h-100 gradient-custom-2">
     <div class="container py-5 h-100">
         <div class="row d-flex justify-content-center align-items-center h-100">
-            <div class="col col-lg-12 col-xl-10">
+            <div class="col-lg-12 col-xl-10">
                 <div class="card" style="max-width: 100%; margin: auto;">
-                    <div class="rounded-top text-white d-flex flex-row" style="background-color: #AF3647; height:200px;">
+                    <div class="rounded-top text-white d-flex flex-row" style="background-color: #AF3647; min-height: 200px;">
                         <div class="ms-4 mt-5 d-flex flex-column" style="width: 150px;">
                             <?php if ($foodTruckDetails['profile_picture']) : ?>
                                 <img src="<?php echo base_url($foodTruckDetails['profile_picture']); ?>" alt="Profile Picture"
@@ -61,7 +61,7 @@
                             </div>
                         <?php endif; ?>
                         <div class="d-flex justify-content-between align-items-center mb-4">
-                            <p class="lead fw-normal mb-0">Recent photos</p>
+                            <p class="lead fw-normal mb-0">Additional photos</p>
                         </div>
                         <div class="row g-2">
                         <?php

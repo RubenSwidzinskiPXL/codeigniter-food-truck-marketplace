@@ -20,7 +20,37 @@
                             <h4>Total Revenue: $<?= $revenue; ?></h4>
                         </div>
 
-                    </div>
+                        <div>
+
+                            <h4>Meals and Order Count:</h4>
+                            <ul>
+                                <?php
+                                    $mealModel = new \App\Models\MealModel();
+                                    $meals = $mealModel->where('food_truck_id', $foodtruck[0]['id'])->findAll();
+                                    foreach ($meals as $meal) {
+                                        $orderModel = new \App\Models\OrderModel();
+                                        $ordersfromft = $orderModel->where('foodtruck_id', $foodtruck[0]['id'])->findAll();
+
+                                        $count = 0;
+
+                                        foreach ($ordersfromft as $order) {
+                                            $mealItems = json_decode($order['meal_items'], true);
+
+                                            foreach ($mealItems as $mealItem) {
+                                                if ($mealItem['meal_id'] == $meal['meal_id']) {
+                                                    $count++;
+                                                }
+                                            }
+                                        }
+
+                                        echo "<li>{$meal['title']} was ordered {$count} times.</li>";
+                                    }
+                                ?>
+                            </ul>
+                        </div>
+
+                        
+
                 </div>
             </div>
         </div>

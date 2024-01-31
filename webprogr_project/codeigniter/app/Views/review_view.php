@@ -6,20 +6,24 @@
     }
 
     $orderedMeals = [];
-    $i = 0;
 
     foreach ($mealIds as $mealId) {
-        $i += 1;
         $mealModel = new \App\Models\MealModel();
         $meal = $mealModel->find($mealId);
 
-        $reviewModel = new \App\Models\ReviewModel();
-        $hasReviewed = $reviewModel->where('user_id', session()->get('user_id'))
-                                   ->where('meal_id', $mealId)
-                                   ->countAllResults() > 0;
+        if ($meal && !in_array($meal, $orderedMeals)) {
+            $reviewModel = new \App\Models\ReviewModel();
+            $userId = session()->get('user_id');
+            
+            $existingReview = $reviewModel->where('user_id', $userId)
+                                           ->where('meal_id', $mealId)
+                                           ->first();
 
-        if (!$hasReviewed && !in_array($meal, $orderedMeals)) {
-            $orderedMeals[] = $meal;
+            if ($existingReview) {
+                echo "<div class='alert alert-warning' role='alert'>You have already left a review for '{$meal['title']}'. <a href='" . base_url("edit-review/{$existingReview['id']}") . "'>Edit your review</a>.</div>";
+            } else {
+                $orderedMeals[] = $meal;
+            }
         }
     }
 

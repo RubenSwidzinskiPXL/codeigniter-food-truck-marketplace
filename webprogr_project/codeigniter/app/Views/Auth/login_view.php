@@ -5,15 +5,16 @@
                 <div class="card" style="border-radius: 1rem;">
                     <div class="row g-0">
                         <div class="col-md-6 col-lg-5 d-none d-md-block">
-                            <img src="loginback.png"
+                            <img src="<?php echo base_url('loginback.png'); ?>"
                                 alt="login form" class="img-fluid" style="border-radius: 1rem 0 0 1rem; object-fit: cover; height: 100%;" />
+
                         </div>
                         <div class="col-md-6 col-lg-7 d-flex align-items-center">
                             <div class="card-body p-4 p-lg-5 text-black">
                                 <?php echo form_open('login/process'); ?>
 
                                 <div class="d-flex align-items-center mb-3 pb-1">
-                                    <img src="logo.png" alt="Logo" class="img-fluid me-3" style="height: 120px;">
+                                    <img src="<?php echo base_url('logo.png'); ?>" alt="Logo" class="img-fluid me-3" style="height: 120px;">
                                     <h1 class="fw-bold mb-0">FoodTruckWorld</h1>
                                 </div>
 
@@ -35,14 +36,20 @@
                                     <button class="btn btn-dark btn-lg btn-block" type="submit">Login</button>
                                 </div>
 
+                                <?php if (isset($error)) : ?>
+                                    <div class="alert alert-danger" role="alert">
+                                        <?php echo $error; ?>
+                                    </div>
+                                <?php endif; ?>
+
                                 <div class="container">
                                     <p class="mb-2" style="color: #393f81;">Don't have an account? <a
                                             href="<?php echo base_url('register'); ?>" style="color: #393f81;">Register here</a></p>
-                                    
+
                                     <p class="mb-2" style="color: #393f81;">Owner of a Foodtruck? <a
-                                            href="<?php echo base_url('foodtruck/register'); ?>" style="color: #393f81;">Register as Foodtruck here</a></p>
-                                
+                                            href="<?php echo base_url('foodtruckregister'); ?>" style="color: #393f81;">Register as Foodtruck here</a></p>
                                 </div>
+
                                 <?php echo form_close(); ?>
                             </div>
                         </div>

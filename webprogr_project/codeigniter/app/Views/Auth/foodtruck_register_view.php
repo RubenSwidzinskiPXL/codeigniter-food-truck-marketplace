@@ -15,7 +15,7 @@
                 <div class="card" style="border-radius: 1rem;">
                     <div class="row g-0">
                         <div class="col-md-6 col-lg-5 d-none d-md-block">
-                            <img src="foodtruckback.png" alt="food truck registration form" class="img-fluid"
+                            <img src="<?php echo base_url('foodtruckback.png'); ?>" alt="food truck registration form" class="img-fluid"
                                 style="border-radius: 1rem 0 0 1rem; object-fit: cover; height: 100%;" />
                         </div>
                         <div class="col-md-6 col-lg-7 d-flex align-items-center">
@@ -23,7 +23,7 @@
                                 <?php echo form_open('foodtruckregister/process'); ?>
 
                                 <div class="d-flex align-items-center mb-3 pb-1">
-                                    <img src="logo.png" alt="Logo" class="img-fluid me-3" style="height: 120px;">
+                                    <img src="<?php echo base_url('logo.png'); ?>" alt="Logo" class="img-fluid me-3" style="height: 120px;">
                                     <h1 class="fw-bold mb-0">FoodTruckWorld</h1>
                                 </div>
 

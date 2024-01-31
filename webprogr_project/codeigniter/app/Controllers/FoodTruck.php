@@ -71,7 +71,6 @@ class FoodTruck extends BaseController
             $foodTruckDetails['pictures'] = json_encode($additionalPictures);
         }
 
-        // Update the food truck record
         $this->foodTruckModel->update($foodTruckDetails['id'], $foodTruckDetails);
 
         return redirect()->to('dashboard')->with('success', 'Profile updated successfully');

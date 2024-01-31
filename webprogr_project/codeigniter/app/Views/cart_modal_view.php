@@ -37,12 +37,11 @@ $totalItems = count($userBasketItems);
                                                                                 <?php
                                                                                     $mealModel = new \App\Models\MealModel();
                                                                                     $meal = $mealModel->find($item['meal_id']);
-                                                                                    $mealMediaArray = json_decode($meal['media'], true); // Note the second argument to decode as an associative array
+                                                                                    $mealMediaArray = json_decode($meal['media'], true);
 
                                                                                     if (!empty($mealMediaArray)) {
                                                                                         $mediaItem = $mealMediaArray[0];
 
-                                                                                        // Check if $mediaItem is not null before using it
                                                                                         if ($mediaItem !== null) {
                                                                                             ?>
                                                                                             <div>

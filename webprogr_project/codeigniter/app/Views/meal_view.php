@@ -109,13 +109,11 @@
 
         <?php
             function isEligible($mealId) {
-                // Get all the orders the user has made and have status ready
                 $orderModel = new \App\Models\OrderModel();
                 $orders = $orderModel->where('user_id', session()->get('user_id'))
                     ->where('status', 'ready')
                     ->findAll();
 
-                // Put all the meals in a list from the orders
                 $orderedMeals = [];
                 foreach ($orders as $order) {
                     $mealItems = $order['meal_items'];
@@ -126,10 +124,8 @@
                     }                    
                 }
 
-                // Delete duplicates
                 $orderedMeals = array_unique($orderedMeals);
 
-                // Check if the user already made a review for this meal
                 $reviewModel = new \App\Models\ReviewModel();
                 $hasReviewed = $reviewModel->where('user_id', session()->get('user_id'))
                     ->where('meal_id', $mealId)
