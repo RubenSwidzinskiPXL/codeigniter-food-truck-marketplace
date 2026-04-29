@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mysql:8.0.26
+    environment:
+      MYSQL_DATABASE: website
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: ANMylX0P30Kp
+      MYSQL_ROOT_PASSWORD: root
+    entrypoint: ["/bin/bash", "/docker/db-entrypoint.sh"]
+    volumes:
+      - ./.docker-data/mysql:/var/lib/mysql
+      - ./mysql:/seed/mysql:ro
+      - ./docker/db-entrypoint.sh:/docker/db-entrypoint.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    entrypoint: ["/bin/bash", "/docker/web-entrypoint.sh"]
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8081:80"
+    volumes:
+      - ./codeigniter:/var/www/html
+      - ./.docker-data/writable/debugbar:/var/www/html/writable/debugbar
+      - ./.docker-data/writable/logs:/var/www/html/writable/logs
+      - ./.docker-data/writable/session:/var/www/html/writable/session
+      - ./docker/web-entrypoint.sh:/docker/web-entrypoint.sh:ro

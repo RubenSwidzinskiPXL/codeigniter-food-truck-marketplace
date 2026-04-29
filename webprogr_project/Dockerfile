@@ -1,16 +1,20 @@
-# Web Programming project base from mattrayner/lamp
-# Ubuntu 20.04 base-layer with PHP 8
-FROM mattrayner/lamp:latest-2004-php8
+FROM php:8.0-apache
 
-# CodeIgniter requires intl module
-RUN apt-get -y update && apt-get -y install php8.0-intl
-RUN sed -i "s/;extension=intl/extension=intl/" /etc/php/8.0/apache2/php.ini
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
-# Fix symlinks for CodeIgniter 4 security model
-# .htaccess rewrite by default enables FollowSymlinks
-RUN rm /var/www/html
-RUN ln -s /app/public /var/www/html
-RUN sed -i "s/<Directory \/>/<Directory \/var\/www>/" /etc/apache2/sites-available/000-default.conf
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libicu-dev libonig-dev \
+    && docker-php-ext-configure intl \
+    && docker-php-ext-install -j"$(nproc)" intl mbstring mysqli pdo_mysql \
+    && a2enmod rewrite \
+    && sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" \
+        /etc/apache2/sites-available/*.conf \
+        /etc/apache2/apache2.conf \
+        /etc/apache2/conf-available/*.conf \
+    && printf "<Directory /var/www/html/public>\n    AllowOverride All\n    Require all granted\n</Directory>\n" > /etc/apache2/conf-available/codeigniter.conf \
+    && a2enconf codeigniter \
+    && rm -rf /var/lib/apt/lists/*
 
-# mattrayner/lamp original boot code
-CMD ["/run.sh"]
+WORKDIR /var/www/html
+
+CMD ["apache2-foreground"]
