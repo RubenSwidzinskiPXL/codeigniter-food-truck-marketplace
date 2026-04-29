@@ -2,6 +2,16 @@
 
 CodeIgniter Food Truck Marketplace is an open-source academic demo for a multi-role food ordering marketplace built with CodeIgniter and MySQL.
 
+![Repository card](assets/repo-card.svg)
+
+## License
+
+This repository is released under the [MIT License](LICENSE). You are free to use, study, modify, and redistribute it.
+
+## Educational Status
+
+This project started as a university Web Development course project. It is intentionally shared in imperfect form so other students and developers can learn from a full, non-trivial CodeIgniter codebase with Docker-based local setup.
+
 ## Project layout
 
 - `webprogr_project/` contains the Docker runtime, CodeIgniter app, seed data, and local helper scripts.
@@ -34,3 +44,13 @@ POSIX shell:
 ```
 
 Both scripts stop the current stack, remove `webprogr_project/.docker-data`, and run `docker compose up -d --build` again from `webprogr_project/`.
+
+## Contributing
+
+Contributions are welcome. Before opening a pull request, read:
+
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- [SECURITY.md](SECURITY.md)
+
+The repository includes issue templates, a pull request template, and a smoke-test workflow to keep changes safer and easier to review.

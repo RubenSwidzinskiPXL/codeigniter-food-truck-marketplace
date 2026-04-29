@@ -1,0 +1,50 @@
+name: Smoke Tests
+
+on:
+  push:
+    branches:
+      - main
+      - codex/**
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Build and start demo
+        working-directory: webprogr_project
+        run: docker compose up -d --build
+
+      - name: Wait for web service
+        working-directory: webprogr_project
+        shell: bash
+        run: |
+          for i in {1..30}; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8081/ || true)"
+            if [ "$code" = "200" ]; then
+              exit 0
+            fi
+            sleep 3
+          done
+          docker compose logs
+          exit 1
+
+      - name: Run smoke suite
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File .\webprogr_project\scripts\smoke\full-demo.ps1
+
+      - name: Show logs on failure
+        if: failure()
+        working-directory: webprogr_project
+        run: docker compose logs
+
+      - name: Stop stack
+        if: always()
+        working-directory: webprogr_project
+        run: docker compose down -v

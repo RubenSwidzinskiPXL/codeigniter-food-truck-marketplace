@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/RubenSwidzinskiPXL/codeigniter-food-truck-marketplace/security
+    about: Please report security problems privately rather than filing a public issue.
