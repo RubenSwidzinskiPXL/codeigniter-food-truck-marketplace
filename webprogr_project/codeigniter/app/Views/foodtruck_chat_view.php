@@ -2,78 +2,79 @@
 
 function generateChatView($userId, $customerId, $chatMessages)
 {
+    $userModel = new \App\Models\UserModel();
+    $customer = $userModel->where('user_id', $customerId)->first();
+    $customerName = $customer['username'] ?? 'Customer';
     ?>
-    <section style="background-color: #eee;">
-        <div class="container py-5">
+    <div class="container py-5">
+        <section class="surface-card p-4 p-lg-5">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-4">
+                    <div class="surface-card p-4 h-100">
+                        <p class="text-uppercase text-muted small mb-2">Owner chat</p>
+                        <h1 class="section-title h3 mb-2">Conversation</h1>
+                        <p class="text-muted mb-4">Reply to customer questions and keep the marketplace handoff clear from a single thread.</p>
 
-            <div class="row">
-
-                <div class="col-md-6 col-lg-5 col-xl-4 mb-4 mb-md-0">
-
-                    <h5 class="font-weight-bold mb-3 text-center text-lg-start">Chat with Customer</h5>
-
-                    <div class="card">
-                        <div class="card-body">
-
-                            <ul class="list-unstyled mb-0">
-                                <?php
-                                $userModel = new \App\Models\UserModel();
-                                $customer = $userModel->where('user_id', $customerId)->first();
-                                $customerName = $customer['username'];
-                                echo '<li class="p-2 border-bottom" style="background-color: #eee;">' . $customerName . '</li>';
-                                ?>
-                            </ul>
-
+                        <div class="surface-card p-3 bg-light border">
+                            <p class="text-uppercase text-muted small mb-2">Customer</p>
+                            <h2 class="h5 mb-1"><?= esc($customerName); ?></h2>
+                            <p class="text-muted mb-0">Use the form below to continue the existing conversation.</p>
                         </div>
                     </div>
-
                 </div>
 
-                <div class="col-md-6 col-lg-7 col-xl-8">
+                <div class="col-lg-8">
+                    <div class="surface-card p-3 p-lg-4 mb-4">
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                            <div>
+                                <p class="text-uppercase text-muted small mb-1">Thread</p>
+                                <h2 class="h4 mb-0">Conversation</h2>
+                            </div>
+                            <span class="badge bg-light text-dark border"><?= count($chatMessages); ?> message<?= count($chatMessages) === 1 ? '' : 's'; ?></span>
+                        </div>
 
-                    <ul class="list-unstyled">
-                        <?php
-                        if (!empty($chatMessages)) {
-                            echo '<ul class="list-unstyled">';
-                            foreach ($chatMessages as $message) {
-                                echo '<ul class="list-unstyled">';
-                                echo '<li class="d-flex justify-content-between mb-4">';
-                                echo '<div class="card w-100 '.(($message['sender_id'] == $userId) ? 'bg-light-blue' : '').'">';
-                                echo '<div class="card-header d-flex justify-content-between p-3">';
-                                $username = ($message['sender_id'] == $userId) ? 'You' : 'Customer'; // Display 'You' for the sender
-                                echo '<p class="fw-bold mb-0">' . $username . '</p>';
-                                echo '<p class="text-muted small mb-0"><i class="far fa-clock"></i> ' . $message['timestamp'] . '</p>';
-                                echo '</div>';
-                                echo '<div class="card-body">';
-                                echo '<p class="mb-0">' . $message['message'] . '</p>';
-                                echo '</div>';
-                                echo '</div>';
-                                echo '</li>';
-                                echo '</ul>';
-                            }
-                            echo '</ul>';
-                        }
-                        ?>
-                    </ul>
+                        <?php if (!empty($chatMessages)) : ?>
+                            <div class="d-flex flex-column gap-3">
+                                <?php foreach ($chatMessages as $message) : ?>
+                                    <?php $isSender = (int) $message['sender_id'] === (int) $userId; ?>
+                                    <div class="d-flex <?= $isSender ? 'justify-content-end' : 'justify-content-start'; ?>">
+                                        <article class="surface-card p-3 <?= $isSender ? 'bg-light border-0' : 'border'; ?>" style="max-width: 42rem; width: 100%;">
+                                            <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+                                                <p class="fw-bold mb-0"><?= $isSender ? 'You' : 'Customer'; ?></p>
+                                                <p class="text-muted small mb-0"><?= $message['timestamp']; ?></p>
+                                            </div>
+                                            <p class="mb-0"><?= $message['message']; ?></p>
+                                        </article>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php else : ?>
+                            <div class="surface-card p-4 text-center bg-light border">
+                                <h3 class="h5 mb-2">No messages yet</h3>
+                                <p class="text-muted mb-0">The customer thread is ready when the first message arrives.</p>
+                            </div>
+                        <?php endif; ?>
+                    </div>
 
-                    <div class="bg-white mb-3">
+                    <div class="surface-card p-3 p-lg-4">
+                        <p class="text-uppercase text-muted small mb-2">Reply</p>
+                        <h2 class="h4 mb-3">Send a message</h2>
                         <form action="<?php echo base_url('chatfoodtruck/send'); ?>" method="post">
                             <input type="hidden" name="sender_id" value="<?php echo $userId; ?>">
                             <input type="hidden" name="receiver_id" value="<?php echo $customerId; ?>">
-                            <div class="form-outline">
+                            <div class="form-outline mb-3">
                                 <label class="form-label" for="textAreaExample2">Send a message:</label>
                                 <textarea class="form-control" name="message" id="textAreaExample2" rows="4"></textarea>
                             </div>
-                            <button type="submit" class="btn btn-info btn-rounded float-end">Send message</button>
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary">Send message</button>
+                            </div>
                         </form>
                     </div>
-
                 </div>
-
             </div>
-
-        </div>
-    </section>
+        </section>
+    </div>
     <?php
 }
 
@@ -81,20 +82,21 @@ $senderId = $sender_id ?? null;
 $receiverId = $receiver_id ?? null;
 
 if ($senderId !== null && $receiverId !== null) {
-    function fetchChatMessages($senderId, $receiverId) {
+    function fetchChatMessages($senderId, $receiverId)
+    {
         $chatModel = new \App\Models\MessageModel();
         $chatMessagesSent = $chatModel
             ->where('sender_id', $senderId)
             ->where('receiver_id', $receiverId)
             ->findAll();
-            
+
         $chatMessagesReceived = $chatModel
             ->where('sender_id', $receiverId)
             ->where('receiver_id', $senderId)
             ->findAll();
-            
+
         $chatMessages = array_merge($chatMessagesSent, $chatMessagesReceived);
-        usort($chatMessages, function($a, $b) {
+        usort($chatMessages, function ($a, $b) {
             return strtotime($a['timestamp']) - strtotime($b['timestamp']);
         });
 
